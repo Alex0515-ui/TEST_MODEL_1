@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a19">
+  <title>Last Stand</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="home">
+    <canvas id="city" aria-hidden="true"></canvas>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <header>
+      <div class="best"><i data-icon="cup"></i><div>Best score<strong id="record">000000</strong></div></div>
+      <button class="sound" aria-label="Toggle sound"></button>
+    </header>
+    <section id="intro">
+      <h1 aria-label="Last Stand"><canvas id="logo" width="824" height="406" aria-hidden="true"></canvas></h1>
+      <p>Survive endless waves of enemies.<br>Level up. Hold the line.</p>
+      <nav>
+        <button class="action primary" id="start"><i data-icon="play"></i>Play</button>
+        <button class="action" id="guide"><i data-icon="pad"></i>Controls</button>
+      </nav>
+    </section>
+  </main>
+
+  <main id="arena" hidden>
+    <div id="hud">
+      <div class="meter health"><div><i data-icon="heart"></i><b id="hp"></b><small>HP</small></div><progress id="life"></progress></div>
+      <div class="meter xp"><div>LV <b id="level"></b><small id="xp"></small></div><progress id="experience"></progress></div>
+      <div class="wave">Wave <b id="number"></b><small id="left"></small></div>
+      <div class="meter dash"><div><i data-icon="dash"></i>Dash <small id="ready"></small></div><progress id="charge"></progress></div>
+      <div class="score"><b id="points"></b><small id="clock"></small></div>
+      <button id="pause" aria-label="Pause (Esc)" title="Pause (Esc)"><i data-icon="pause"></i></button>
+    </div>
+    <div id="field">
+      <canvas id="screen" aria-label="Last Stand arena"></canvas>
+      <div id="boss" hidden><span>Overlord</span><progress id="bossHp"></progress></div>
+      <div id="notice"></div>
+    </div>
+  </main>
+
+  <div id="overlay" hidden>
+    <section class="panel" id="controls" hidden>
+      <h2>Controls</h2>
+      <dl>
+        <dt>Move</dt><dd><kbd>WASD</kbd> or <kbd>↑ ← ↓ →</kbd></dd>
+        <dt>Aim</dt><dd><kbd>Mouse</kbd></dd>
+        <dt>Fire · hold for auto</dt><dd><kbd>Left click</kbd></dd>
+        <dt>Dash</dt><dd><kbd>Space</kbd></dd>
+        <dt>Pause</dt><dd><kbd>Esc</kbd></dd>
+        <dt>Toggle sound</dt><dd><kbd>M</kbd></dd>
+      </dl>
+      <button class="action primary" data-home>Back</button>
+    </section>
+    <section class="panel" id="paused" hidden>
+      <h2>Paused</h2>
+      <nav>
+        <button class="action primary" id="resume"><i data-icon="play"></i>Resume</button>
+        <button class="action" data-restart>Restart</button>
+        <button class="action" data-home>Main menu</button>
+        <button class="sound"></button>
+      </nav>
+    </section>
+    <section class="panel" id="upgrade" hidden>
+      <h2>Level up</h2>
+      <p>Choose one upgrade</p>
+      <div id="cards"></div>
+    </section>
+    <section class="panel" id="over" hidden>
+      <h2>Game over</h2>
+      <strong id="result"></strong>
+      <div id="high"></div>
+      <dl id="stats"></dl>
+      <nav>
+        <button class="action primary" data-restart>Play again</button>
+        <button class="action" data-home>Main menu</button>
+      </nav>
+    </section>
+  </div>
+  <div id="toast" hidden></div>
+  <script src="game.js"></script>
+  <script src="skyline.js"></script>
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
